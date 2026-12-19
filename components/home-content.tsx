@@ -354,7 +354,13 @@ export function HomeContent() {
                   style={{ "--rv-delay": `${i * 70}ms` } as CSSProperties}
                   className={`reveal bento ${accent(i)} ${featured ? "bento-feature col-span-2 md:row-span-2" : ""} group flex flex-col pb-5 sm:pb-6`}
                 >
-                  <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+                  <div
+                    className={
+                      featured
+                        ? "relative min-h-72 flex-1 shrink-0 overflow-hidden"
+                        : "relative aspect-[16/10] shrink-0 overflow-hidden"
+                    }
+                  >
                     <img
                       src={COLLECTION_IMAGES[product.id] ?? "/img/collection-sourcing.jpg"}
                       alt={product.title}

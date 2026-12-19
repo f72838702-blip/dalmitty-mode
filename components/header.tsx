@@ -31,12 +31,12 @@ export function Header() {
           <span className="text-gradient-prism inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/70 text-sm dark:bg-white/10">
             {profile.monogram}
           </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="hidden lg:inline">{profile.name}</span>
         </a>
 
         {/* Navigation desktop */}
         <nav aria-label="Navigation" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 lg:gap-7">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
