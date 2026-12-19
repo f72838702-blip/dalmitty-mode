@@ -41,7 +41,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-sm font-medium text-slate-600 transition-colors hover:text-bronze-700 dark:text-slate-300 dark:hover:text-bronze-400"
+                  className="whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-bronze-700 dark:text-slate-300 dark:hover:text-bronze-400"
                 >
                   {item.label}
                 </a>
@@ -56,7 +56,7 @@ export function Header() {
           <ThemeToggle />
           <a
             href="#contact"
-            className="rounded-lg bg-bronze-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-bronze-800"
+            className="hidden rounded-lg bg-bronze-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-bronze-800 lg:inline-flex"
           >
             {ui.header.cta}
           </a>
