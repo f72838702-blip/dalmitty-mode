@@ -140,7 +140,28 @@
     box-shadow:
       0 1px 0 0 rgb(255 255 255 / 0.6) inset,
       0 18px 50px -24px rgb(15 23 42 / 0.25);
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
     overflow: hidden;
+  }
+
+  /* Halo d'accent au survol : la carte « respire » avec sa couleur. */
+  .bento:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent, #8b5cf6) 55%, rgb(255 255 255 / 0.4));
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+      0 0 0 1px color-mix(in srgb, var(--accent, #8b5cf6) 28%, transparent),
+      0 26px 60px -22px color-mix(in srgb, var(--accent, #8b5cf6) 55%, rgb(15 23 42 / 0.3));
+  }
+
+  .dark .bento:hover {
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+      0 0 0 1px color-mix(in srgb, var(--accent, #8b5cf6) 34%, transparent),
+      0 26px 60px -22px color-mix(in srgb, var(--accent, #8b5cf6) 45%, rgb(0 0 0 / 0.7));
   }
 
   .bento::before {
@@ -316,6 +337,101 @@
   }
 }
 
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /*  Apparition au scroll (IntersectionObserver, pilé par useReveal).  */
+  /* ------------------------------------------------------------------ */
+
+  .rv .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--rv-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .rv .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Sheen : balayage lumineux au survol (boutons pleins uniquement).  */
+  /* ------------------------------------------------------------------ */
+
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 58%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+
+  .btn-sheen:hover::before {
+    transform: translateX(130%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Lueur radiale du hero (profondeur sur le dégradé animé).          */
+  /* ------------------------------------------------------------------ */
+
+  .hero-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgb(255 255 255 / 0.35), transparent 60%),
+      radial-gradient(700px 400px at 8% 110%, rgb(255 255 255 / 0.22), transparent 55%);
+  }
+
+  .dark .hero-light {
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgb(255 255 255 / 0.12), transparent 60%),
+      radial-gradient(700px 400px at 8% 110%, rgb(139 92 246 / 0.18), transparent 55%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Bento : halo d'accent au survol + blob décoratif (carte feature).  */
+  /* ------------------------------------------------------------------ */
+
+  .bento-feature::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -12%;
+    width: clamp(160px, 45%, 320px);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--accent, #8b5cf6) 45%, transparent),
+      transparent
+    );
+    filter: blur(6px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .dark .bento-feature::after {
+    opacity: 0.5;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -327,5 +443,11 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .rv .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

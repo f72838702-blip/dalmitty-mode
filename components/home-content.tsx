@@ -10,6 +10,7 @@
  * hero 3D navy/or de dalmitty-2. Aucune dépendance 3D / WebGL.
  */
 
+import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -37,6 +38,7 @@ import {
 } from "lucide-react";
 
 import { useLocale } from "@/lib/i18n";
+import { useReveal } from "@/lib/use-reveal";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Contact } from "@/components/contact";
@@ -95,7 +97,7 @@ function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="reveal mx-auto mb-12 max-w-2xl text-center">
       <p className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
         <Sparkles className="h-4 w-4" aria-hidden="true" />
         {eyebrow}
@@ -128,6 +130,9 @@ export function HomeContent() {
 
   const heroBg = `linear-gradient(120deg, ${heroGradient.color1}, ${heroGradient.color2}, ${heroGradient.color3})`;
 
+  // Apparition en douceur des sections/cartes au scroll (stagger par --rv-delay).
+  useReveal();
+
   return (
     <>
       <Header />
@@ -140,6 +145,7 @@ export function HomeContent() {
             style={{ backgroundImage: heroBg }}
             aria-hidden="true"
           />
+          <div className="hero-light absolute inset-0 -z-10" aria-hidden="true" />
 
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 auto-rows-[minmax(110px,auto)]">
@@ -174,7 +180,7 @@ export function HomeContent() {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
                     href="#produits"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition-all hover:bg-violet-500 hover:shadow-violet-700/40 focus:outline-none focus:ring-2 focus:ring-violet-500/50"
+                    className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition-all hover:bg-violet-500 hover:shadow-violet-700/40 focus:outline-none focus:ring-2 focus:ring-violet-500/50"
                   >
                     {ui.hero.ctaPrimary}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -260,7 +266,11 @@ export function HomeContent() {
         >
           <dl className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
             {stats.map((stat, i) => (
-              <div key={stat.id} className={`bento ${accent(i)} p-5 text-center`}>
+              <div
+                key={stat.id}
+                style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
+                className={`reveal bento ${accent(i)} p-5 text-center`}
+              >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
                   <StatCounter
@@ -279,7 +289,7 @@ export function HomeContent() {
         {/* À PROPOS — carte feature large */}
         <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
           <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
-          <div className="bento bento-violet bento-feature p-6 text-base leading-relaxed text-slate-800 dark:text-slate-200 sm:p-8">
+          <div className="reveal bento bento-violet bento-feature p-6 text-base leading-relaxed text-slate-800 dark:text-slate-200 sm:p-8">
             <p>{profile.bio}</p>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-violet-700 dark:text-violet-300">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white">
@@ -309,7 +319,8 @@ export function HomeContent() {
               return (
                 <article
                   key={product.id}
-                  className={`bento ${accent(i)} ${featured ? "bento-feature col-span-2 md:row-span-2" : ""} flex flex-col p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6`}
+                  style={{ "--rv-delay": `${i * 70}ms` } as CSSProperties}
+                  className={`reveal bento ${accent(i)} ${featured ? "bento-feature col-span-2 md:row-span-2" : ""} flex flex-col p-5 sm:p-6`}
                 >
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/70 text-violet-700 dark:bg-white/10 dark:text-violet-300">
                     <Icon className="h-6 w-6" aria-hidden="true" />
@@ -347,7 +358,11 @@ export function HomeContent() {
             {why.map((item, i) => {
               const Icon = WHY_ICONS[item.icon] ?? Check;
               return (
-                <article key={item.id} className={`bento ${accent(i)} p-6`}>
+                <article
+                  key={item.id}
+                  style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
+                  className={`reveal bento ${accent(i)} p-6`}
+                >
                   <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-violet-700 dark:bg-white/10 dark:text-violet-300">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
@@ -381,7 +396,11 @@ export function HomeContent() {
               aria-hidden="true"
             />
             {steps.map((step, i) => (
-              <li key={step.id} className={`bento ${accent(i)} relative p-6`}>
+              <li
+                key={step.id}
+                style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
+                className={`reveal bento ${accent(i)} relative p-6`}
+              >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white shadow-lg shadow-violet-900/20">
                   {step.step}
                 </span>
@@ -409,7 +428,11 @@ export function HomeContent() {
           />
           <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 md:grid-cols-3">
             {testimonials.map((t, i) => (
-              <figure key={t.id} className={`bento ${accent(i)} flex h-full flex-col p-6`}>
+              <figure
+                key={t.id}
+                style={{ "--rv-delay": `${(i % 3) * 90}ms` } as CSSProperties}
+                className={`reveal bento ${accent(i)} flex h-full flex-col p-6`}
+              >
                 <Quote className="h-8 w-8 text-violet-600 dark:text-violet-400" aria-hidden="true" />
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
                   {t.quote}
@@ -449,7 +472,11 @@ export function HomeContent() {
           <SectionHeading id="faq-title" eyebrow={ui.faq.eyebrow} title={ui.faq.title} />
           <div className="space-y-3">
             {faq.map((item, i) => (
-              <details key={item.id} className={`bento ${accent(i)} group p-4 sm:p-5`}>
+              <details
+                key={item.id}
+                style={{ "--rv-delay": `${(i % 4) * 60}ms` } as CSSProperties}
+                className={`reveal bento ${accent(i)} group p-4 sm:p-5`}
+              >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 dark:text-white">
                   {item.question}
                   <ChevronDown
@@ -476,7 +503,7 @@ export function HomeContent() {
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-violet-700 shadow-lg transition-colors hover:bg-violet-50 focus:outline-none focus:ring-2 focus:ring-white/60"
+                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-violet-700 shadow-lg transition-colors hover:bg-violet-50 focus:outline-none focus:ring-2 focus:ring-white/60"
                 >
                   {ui.cta.button}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

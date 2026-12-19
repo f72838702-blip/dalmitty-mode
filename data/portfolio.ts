@@ -37,7 +37,7 @@ const profile: Profile = {
     "Importation et distribution de prêt-à-porter, textile et accessoires — en gros et au détail, livré partout en Afrique via nos partenaires turcs et chinois.",
   bio: "Dalmitty Commercial EI, dirigée par Ismael Barry, est une entreprise individuelle spécialisée dans la mode. Depuis notre siège de Nampala, au Mozambique, nous approvisionnons boutiques, revendeurs et particuliers partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Turquie et en Chine, nous garantissons un sourcing mode fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
   location: "Siège : Mercado central, Nampala, Mozambique — Livraison partout en Afrique",
-  email: "dalmittyismailabarry556@gmail.com",
+  email: "barrytransferts@gmail.com",
   phone: "+258 84 382 9969",
   available: true,
 };
