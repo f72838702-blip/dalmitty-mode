@@ -57,14 +57,14 @@ const nav: NavItem[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Hero : dégradé coloré (palette mode : rose / violet / sky)                  */
+/*  Hero : dégradé chaleureux (palette mode : ivoire / camel / bronze)         */
 /* -------------------------------------------------------------------------- */
 
 const heroGradient: HeroGradient = {
   type: "plane",
-  color1: "#ec4899", // rose vif (pink-500)
-  color2: "#8b5cf6", // violet (violet-500)
-  color3: "#38bdf8", // sky lumineux (sky-400)
+  color1: "#efe6d5", // ivoire sable
+  color2: "#d8c3a2", // camel clair
+  color3: "#a9743c", // bronze
   uSpeed: 0.4,
   uStrength: 5,
   uFrequency: 4.5,

@@ -81,6 +81,16 @@ const ACCENTS = [
 
 const accent = (i: number) => ACCENTS[i % ACCENTS.length];
 
+/* Photos collections (Unsplash, auto-hébergées dans /public/img). */
+const COLLECTION_IMAGES: Record<string, string> = {
+  "pret-a-porter-homme": "/img/collection-homme.jpg",
+  "pret-a-porter-femme": "/img/collection-femme.jpg",
+  accessoires: "/img/collection-accessoires.jpg",
+  chaussures: "/img/collection-chaussures.jpg",
+  textile: "/img/collection-textile.jpg",
+  sourcing: "/img/collection-sourcing.jpg",
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Sous-composant : en-tête de section                                          */
 /* -------------------------------------------------------------------------- */
@@ -98,13 +108,13 @@ function SectionHeading({
 }) {
   return (
     <div className="reveal mx-auto mb-12 max-w-2xl text-center">
-      <p className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+      <p className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-bronze-700 dark:text-bronze-400">
         <Sparkles className="h-4 w-4" aria-hidden="true" />
         {eyebrow}
       </p>
       <h2
         id={id}
-        className="scroll-mt-24 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+        className="font-display scroll-mt-24 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl"
       >
         {title}
       </h2>
@@ -162,14 +172,14 @@ export function HomeContent() {
                     </span>
                   )}
 
-                  <span className="text-gradient-prism block text-6xl font-bold tracking-tight sm:text-7xl">
+                  <span className="text-gradient-prism font-display block text-6xl font-bold tracking-tight sm:text-7xl">
                     {profile.monogram}
                   </span>
 
-                  <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-4xl">
+                  <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
                     {profile.name}
                   </h1>
-                  <p className="mt-2 text-base font-semibold text-violet-700 dark:text-violet-300">
+                  <p className="mt-2 text-base font-semibold text-bronze-800 dark:text-bronze-300">
                     {profile.role}
                   </p>
                   <p className="mt-3 max-w-xl text-sm text-slate-700 dark:text-slate-300 sm:text-base">
@@ -180,7 +190,7 @@ export function HomeContent() {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
                     href="#produits"
-                    className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition-all hover:bg-violet-500 hover:shadow-violet-700/40 focus:outline-none focus:ring-2 focus:ring-violet-500/50"
+                    className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-bronze-700 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-bronze-900/30 transition-all hover:bg-bronze-500 hover:shadow-bronze-800/40 focus:outline-none focus:ring-2 focus:ring-bronze-500/50"
                   >
                     {ui.hero.ctaPrimary}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -194,10 +204,21 @@ export function HomeContent() {
                 </div>
               </div>
 
-              {/* Localisation */}
-              <div className="bento bento-sky col-span-2 flex items-center gap-3 p-5 md:col-span-2">
-                <MapPin className="h-6 w-6 shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
-                <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              {/* Localisation — carte photo boutique */}
+              <div className="bento bento-sky bento-feature group col-span-2 relative flex items-end overflow-hidden p-5 md:col-span-2">
+                <img
+                  src="/img/hero-boutique.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"
+                  aria-hidden="true"
+                />
+                <p className="relative flex items-start gap-2 text-sm font-semibold leading-relaxed text-white">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-bronze-200" aria-hidden="true" />
                   {profile.location}
                 </p>
               </div>
@@ -223,7 +244,7 @@ export function HomeContent() {
                 href={`mailto:${profile.email}`}
                 className="bento bento-rose flex flex-col justify-center gap-1 p-5 transition-transform hover:-translate-y-0.5"
               >
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-bronze-800 dark:text-bronze-300">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   E-mail
                 </span>
@@ -275,7 +296,7 @@ export function HomeContent() {
                 <dd>
                   <StatCounter
                     value={stat.value}
-                    className="text-gradient-prism block text-4xl font-bold tracking-tight sm:text-5xl"
+                    className="text-gradient-prism font-display block text-5xl font-bold tracking-tight sm:text-6xl"
                   />
                   <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">
                     {stat.label}
@@ -286,17 +307,28 @@ export function HomeContent() {
           </dl>
         </section>
 
-        {/* À PROPOS — carte feature large */}
+        {/* À PROPOS — carte feature large + photo */}
         <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
           <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
           <div className="reveal bento bento-violet bento-feature p-6 text-base leading-relaxed text-slate-800 dark:text-slate-200 sm:p-8">
-            <p>{profile.bio}</p>
-            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-violet-700 dark:text-violet-300">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white">
-                IB
-              </span>
-              {ui.about.ceoLine}
-            </p>
+            <div className="sm:flex sm:items-center sm:gap-7">
+              <img
+                src="/img/hero-mode.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="h-60 w-full rounded-2xl object-cover shadow-lg sm:w-52 sm:shrink-0"
+              />
+              <div className="mt-6 sm:mt-0">
+                <p>{profile.bio}</p>
+                <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-bronze-800 dark:text-bronze-300">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bronze-700 text-xs font-bold text-white">
+                    IB
+                  </span>
+                  {ui.about.ceoLine}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -320,27 +352,41 @@ export function HomeContent() {
                 <article
                   key={product.id}
                   style={{ "--rv-delay": `${i * 70}ms` } as CSSProperties}
-                  className={`reveal bento ${accent(i)} ${featured ? "bento-feature col-span-2 md:row-span-2" : ""} flex flex-col p-5 sm:p-6`}
+                  className={`reveal bento ${accent(i)} ${featured ? "bento-feature col-span-2 md:row-span-2" : ""} group flex flex-col pb-5 sm:pb-6`}
                 >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/70 text-violet-700 dark:bg-white/10 dark:text-violet-300">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+                    <img
+                      src={COLLECTION_IMAGES[product.id] ?? "/img/collection-sourcing.jpg"}
+                      alt={product.title}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/85 text-bronze-800 shadow-lg backdrop-blur dark:bg-slate-900/85 dark:text-bronze-300">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                    {product.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-700 dark:text-slate-300">
-                    {product.description}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {product.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-white/10 dark:text-slate-200"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="px-5 sm:px-6">
+                    <h3 className="font-display mt-4 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                      {product.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm text-slate-700 dark:text-slate-300">
+                      {product.description}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {product.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-white/10 dark:text-slate-200"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               );
             })}
@@ -363,7 +409,7 @@ export function HomeContent() {
                   style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
                   className={`reveal bento ${accent(i)} p-6`}
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-violet-700 dark:bg-white/10 dark:text-violet-300">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-bronze-800 dark:bg-white/10 dark:text-bronze-300">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -392,7 +438,7 @@ export function HomeContent() {
           />
           <ol className="relative grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div
-              className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-violet-600/0 via-violet-600/40 to-violet-600/0 lg:block"
+              className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-bronze-700/0 via-bronze-700/40 to-bronze-700/0 lg:block"
               aria-hidden="true"
             />
             {steps.map((step, i) => (
@@ -401,7 +447,7 @@ export function HomeContent() {
                 style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
                 className={`reveal bento ${accent(i)} relative p-6`}
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white shadow-lg shadow-violet-900/20">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-bronze-700 text-sm font-bold text-white shadow-lg shadow-bronze-900/20">
                   {step.step}
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
@@ -433,7 +479,7 @@ export function HomeContent() {
                 style={{ "--rv-delay": `${(i % 3) * 90}ms` } as CSSProperties}
                 className={`reveal bento ${accent(i)} flex h-full flex-col p-6`}
               >
-                <Quote className="h-8 w-8 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+                <Quote className="h-8 w-8 text-bronze-700 dark:text-bronze-400" aria-hidden="true" />
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
                   {t.quote}
                 </blockquote>
@@ -446,7 +492,7 @@ export function HomeContent() {
                   ))}
                 </div>
                 <figcaption className="mt-4 flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bronze-700 text-sm font-bold text-white">
                     {t.initials}
                   </span>
                   <span>
@@ -480,7 +526,7 @@ export function HomeContent() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 dark:text-white">
                   {item.question}
                   <ChevronDown
-                    className="h-5 w-5 shrink-0 text-violet-600 transition-transform group-open:rotate-180 dark:text-violet-400"
+                    className="h-5 w-5 shrink-0 text-bronze-700 transition-transform group-open:rotate-180 dark:text-bronze-400"
                     aria-hidden="true"
                   />
                 </summary>
@@ -496,14 +542,14 @@ export function HomeContent() {
         <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="cta-band relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-16">
             <div className="relative z-10 mx-auto max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 {ui.cta.title}
               </h2>
-              <p className="mt-3 text-pink-100/90">{ui.cta.text}</p>
+              <p className="mt-3 text-bronze-100/90">{ui.cta.text}</p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
                   href="#contact"
-                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-violet-700 shadow-lg transition-colors hover:bg-violet-50 focus:outline-none focus:ring-2 focus:ring-white/60"
+                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-bronze-800 shadow-lg transition-colors hover:bg-bronze-50 focus:outline-none focus:ring-2 focus:ring-white/60"
                 >
                   {ui.cta.button}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

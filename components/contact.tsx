@@ -87,7 +87,7 @@ function Field({ id, label, value, error, required, children }: FieldProps) {
 }
 
 const inputClasses =
-  "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
+  "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-bronze-500 focus:outline-none focus:ring-2 focus:ring-bronze-500/30 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
 
 /* -------------------------------------------------------------------------- */
 /*  Composant principal                                                         */
@@ -319,7 +319,7 @@ export function Contact() {
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500/40 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-bronze-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-bronze-800 focus:outline-none focus:ring-2 focus:ring-bronze-500/40 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
         >
           {isLoading ? (
             <>

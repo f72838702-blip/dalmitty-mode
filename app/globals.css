@@ -6,21 +6,36 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Palette mode élégante (bronze / camel / taupe / bordeaux — ton luxe discret). */
+@theme {
+  --color-bronze-50: #faf6ee;
+  --color-bronze-100: #f0e6d0;
+  --color-bronze-200: #e2cca4;
+  --color-bronze-300: #d3b078;
+  --color-bronze-400: #c49b5d;
+  --color-bronze-500: #b0834f;
+  --color-bronze-600: #9d7243;
+  --color-bronze-700: #87603a;
+  --color-bronze-800: #6f4e31;
+  --color-bronze-900: #573e28;
+  --color-bronze-950: #332417;
+}
+
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #171717;
+  --color-background: #fbf8f3;
+  --color-foreground: #1c1917;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf8f3; /* ivoire chaud */
+  --foreground: #1c1917;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0b0b14; /* charcoal teinté (mode) */
+  --background: #161310; /* charcoal chaud */
   --foreground: #f1f5f9; /* slate-100 */
 }
 
@@ -35,9 +50,9 @@
     font-family: var(--font-sans);
   }
 
-  /* Accessibilité : focus visible cohérent (accent violet mode). */
+  /* Accessibilité : focus visible cohérent (accent bronze mode). */
   :focus-visible {
-    outline: 2px solid #8b5cf6; /* violet-500 */
+    outline: 2px solid #b0834f; /* bronze-500 */
     outline-offset: 2px;
   }
 }
@@ -185,13 +200,13 @@
     pointer-events: none;
   }
 
-  .bento-rose { --accent: #ec4899; }
-  .bento-violet { --accent: #8b5cf6; }
-  .bento-amber { --accent: #f59e0b; }
-  .bento-emerald { --accent: #10b981; }
-  .bento-sky { --accent: #38bdf8; }
-  .bento-coral { --accent: #fb7185; }
-  .bento-fuchsia { --accent: #d946ef; }
+  .bento-rose { --accent: #9a8272; } /* taupe */
+  .bento-violet { --accent: #a9743c; } /* bronze (accent principal) */
+  .bento-amber { --accent: #c9a97c; } /* camel */
+  .bento-emerald { --accent: #8b8952; } /* olive */
+  .bento-sky { --accent: #57514a; } /* charbon doux */
+  .bento-coral { --accent: #7d3e50; } /* bordeaux */
+  .bento-fuchsia { --accent: #7c5a30; } /* bronze foncé */
 
   .bento-rose,
   .bento-violet,
@@ -212,10 +227,10 @@
   .bento-feature {
     background-image: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--accent, #8b5cf6) 30%, rgb(255 255 255 / 0.72)),
-      color-mix(in srgb, var(--accent, #8b5cf6) 10%, rgb(255 255 255 / 0.78))
+      color-mix(in srgb, var(--accent, #a9743c) 30%, rgb(255 255 255 / 0.72)),
+      color-mix(in srgb, var(--accent, #a9743c) 10%, rgb(255 255 255 / 0.78))
     );
-    border-color: color-mix(in srgb, var(--accent, #8b5cf6) 40%, rgb(255 255 255 / 0.4));
+    border-color: color-mix(in srgb, var(--accent, #a9743c) 40%, rgb(255 255 255 / 0.4));
   }
 
   .dark .bento {
@@ -254,8 +269,8 @@
   .dark .bento-feature {
     background-image: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--accent, #8b5cf6) 34%, rgb(255 255 255 / 0.06)),
-      color-mix(in srgb, var(--accent, #8b5cf6) 14%, rgb(255 255 255 / 0.04))
+      color-mix(in srgb, var(--accent, #a9743c) 34%, rgb(255 255 255 / 0.06)),
+      color-mix(in srgb, var(--accent, #a9743c) 14%, rgb(255 255 255 / 0.04))
     );
   }
 }
@@ -266,13 +281,18 @@
   /* ------------------------------------------------------------------ */
 
   .text-gradient-prism {
-    background-image: linear-gradient(100deg, #ec4899 0%, #8b5cf6 32%, #6366f1 58%, #38bdf8 100%);
+    background-image: linear-gradient(100deg, #8a5a2b 0%, #b0834f 30%, #d9b98a 55%, #8a5a2b 80%, #b0834f 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
     animation: prism-pan 6s ease infinite;
+  }
+
+  /* Serif éditoriale : titres, monogramme, chiffres clés (mode). */
+  .font-display {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
   }
 
   @keyframes prism-pan {
@@ -290,7 +310,7 @@
   /* ------------------------------------------------------------------ */
 
   .cta-band {
-    background-image: linear-gradient(120deg, #be185d 0%, #7c3aed 40%, #4f46e5 70%, #0ea5e9 100%);
+    background-image: linear-gradient(120deg, #2a2118 0%, #6b4a2f 45%, #7d3e50 80%, #573e28 100%);
     background-size: 200% 200%;
     animation: cta-pan 12s ease infinite;
   }
@@ -401,8 +421,8 @@
 
   .dark .hero-light {
     background:
-      radial-gradient(900px 480px at 85% -10%, rgb(255 255 255 / 0.12), transparent 60%),
-      radial-gradient(700px 400px at 8% 110%, rgb(139 92 246 / 0.18), transparent 55%);
+      radial-gradient(900px 480px at 85% -10%, rgb(255 255 255 / 0.1), transparent 60%),
+      radial-gradient(700px 400px at 8% 110%, rgb(176 131 79 / 0.22), transparent 55%);
   }
 
   /* ------------------------------------------------------------------ */

@@ -41,7 +41,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-sm font-medium text-slate-600 transition-colors hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-400"
+                  className="text-sm font-medium text-slate-600 transition-colors hover:text-bronze-700 dark:text-slate-300 dark:hover:text-bronze-400"
                 >
                   {item.label}
                 </a>
@@ -56,7 +56,7 @@ export function Header() {
           <ThemeToggle />
           <a
             href="#contact"
-            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-700"
+            className="rounded-lg bg-bronze-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-bronze-800"
           >
             {ui.header.cta}
           </a>
@@ -69,7 +69,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-violet-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-violet-400"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-bronze-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-bronze-400"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? ui.header.closeMenu : ui.header.openMenu}
@@ -96,7 +96,7 @@ export function Header() {
                 <a
                   href={item.href}
                   onClick={close}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-violet-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-violet-400"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-bronze-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-bronze-400"
                 >
                   {item.label}
                 </a>
@@ -106,7 +106,7 @@ export function Header() {
               <a
                 href="#contact"
                 onClick={close}
-                className="block rounded-lg bg-violet-600 px-3 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-violet-700"
+                className="block rounded-lg bg-bronze-700 px-3 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-bronze-800"
               >
                 {ui.header.cta}
               </a>
